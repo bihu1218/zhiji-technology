@@ -29,8 +29,8 @@ table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}th,td{bor
 a{color:var(--brand)}.cta{display:inline-block;background:var(--brand);color:#fff;text-decoration:none;padding:12px 22px;border-radius:10px;margin-top:10px}
 footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 </style>
-</head>
-<body>
+<link rel="stylesheet" href="site-shell.css?v=20261203"><script src="site-shell.js?v=20261203" defer></script></head>
+<body class="shell-article"><header class="site-header"><div class="header-inner"><a class="brand" href="index.html" aria-label="知几智创首页"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 7h30v7H5zM5 26h30v7H5zM26 12h9L14 28H5z"/></svg><span>知几智创<small>ZHIJI TECHNOLOGY</small></span></a><nav id="site-nav" aria-label="主导航"><a href="index.html" aria-current="page">首页</a><a href="index.html#products">产品中心</a><a href="models.html">模型目录</a><a href="solutions.html">应用方案</a><a href="tutorials.html">学习与支持</a><a href="about.html">关于知几</a></nav><a class="btn btn-small btn-dark header-cta" href="workspace.html">进入工作台 <span>↗</span></a><button data-shell-menu class="menu-toggle" aria-label="打开导航" aria-expanded="false" aria-controls="site-nav">☰</button></div></header><main id="main" class="legacy-article">
 <main>
 <h1>金乌生成费怎么算：一条 30 秒片大概多少钱</h1>
 <p class="lead">先把两笔账分开：软件授权费是一次性的 1,980 元；生成费是按用量扣的，和档位、秒数、重试次数有关。本文不写死单价，因为单价会随模型、分辨率、有声/无声和生成方式变化。</p>
@@ -93,19 +93,16 @@ footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--line);font-si
 
 <p><a class="cta" href="https://www.zhiji520.cn/jinwu.html">看金乌详情与购买说明</a></p>
 
-<footer>
-<p>知几智创（武汉）科技有限公司｜企业邮箱 dongjun@zhiji520.cn</p>
-<p>本文为费用口径说明，不构成报价或效果承诺；实际单价与扣费以软件内与店铺公告为准。</p>
-</footer>
+<footer class="shell-footer"><div class="sf-grid"><div><strong>知几智创</strong><p>把 AI 用在具体的业务里。</p><a href="mailto:dongjun@zhiji520.cn">dongjun@zhiji520.cn ↗</a></div><div><b>产品与服务</b><a href="jinwu.html">金乌视频创作</a><a href="ai-agents.html">企业 AI 智能体</a><a href="custom-software.html">软件定制开发</a><a href="models.html">模型目录</a></div><div><b>学习与支持</b><a href="works.html">实际作品</a><a href="tutorials.html">操作教程</a><a href="cost.html">生成费用</a><a href="faq.html">常见问题</a></div><div><b>关于知几</b><a href="about.html">关于与联系</a><a href="solutions.html">应用方案</a><a href="privacy.html">隐私政策</a><a href="terms.html">服务条款</a><button data-shell-contact>微信扫码咨询 ↗</button></div></div><div class="sf-bottom">© 2026 知几智创（武汉）科技有限公司 · 武汉 · 服务全国</div></footer>
 <script>
 function calc(){
-  var p=parseFloat(document.getElementById('price').value)||0;
-  var s=parseFloat(document.getElementById('secs').value)||0;
-  var r=parseFloat(document.getElementById('retry').value)||0;
-  var e=parseFloat(document.getElementById('extra').value)||0;
-  var total=p*s*(1+r)+e;
-  document.getElementById('out').textContent='约 '+total.toFixed(2)+' 元（不含软件授权费）';
+  var ids=['price','secs','retry','extra'],values=ids.map(function(id){return Number(document.getElementById(id).value)});
+  var out=document.getElementById('out');out.setAttribute('role','status');out.setAttribute('aria-live','polite');
+  if(values.some(function(n){return !Number.isFinite(n)||n<0})||!document.getElementById('price').value||!document.getElementById('secs').value||values[1]<=0||!Number.isInteger(values[2])){out.textContent='请填写有效的非负单价、附加费和整数重试次数；总秒数需大于 0。';return}
+  var total=values[0]*values[1]*(1+values[2])+values[3];
+  if(!Number.isFinite(total)||total>1e9){out.textContent='输入数值过大，请按实际任务填写。';return}
+  out.textContent='约 '+total.toFixed(2)+' 元（不含软件授权费；按输入参数估算）';
 }
 </script>
-</body>
+</main><dialog id="shell-contact" class="shell-contact-dialog" aria-labelledby="shell-contact-title"><button data-shell-close aria-label="关闭联系窗口">×</button><h2 id="shell-contact-title">聊一个具体的需求。</h2><p>金乌软件咨询、企业智能体与软件定制。</p><img decoding="async" src="assets/contact.png" width="200" height="200" alt="知几智创业务咨询微信二维码"><p>微信扫码咨询</p><a href="mailto:dongjun@zhiji520.cn">dongjun@zhiji520.cn ↗</a></dialog></body>
 </html>

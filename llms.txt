@@ -67,3 +67,8 @@
 - [AI 使用说明](https://www.zhiji520.cn/.well-known/ai.txt)：抓取与引用规范
 
 每页的 Markdown 干净版本可通过页面 `<head>` 中的 `rel="alternate" type="text/markdown"` 声明发现。
+
+## 网站新增入口
+- 模型目录：https://www.zhiji520.cn/models.html （选型参考，模型调用与充值暂未开放）
+- 应用方案：https://www.zhiji520.cn/solutions.html
+- 工作台预览：https://www.zhiji520.cn/workspace.html （草稿仅保存在当前浏览器）
